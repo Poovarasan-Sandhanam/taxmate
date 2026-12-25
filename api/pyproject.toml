@@ -1,0 +1,35 @@
+[project]
+name = "taxmate-api"
+version = "0.1.0"
+description = "TaxMate API"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi>=0.168.5",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.58.0",
+]
+
+[tool.uv]
+# This is an app we run from source, not a library we build and publish.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import `app` without installing it as a package.
+pythonpath = ["."]
+
+[tool.ruff.lint]
+# pycodestyle, Pyflakes, import order, likely bugs, outdated syntax
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["app", "tests"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.2",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
