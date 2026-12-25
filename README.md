@@ -1,0 +1,22 @@
+# TaxMate
+
+Helps UK sole traders keep digital records for Making Tax Digital for Income Tax.
+It prepares records for the user to check. It does not give tax advice and does not
+replace an accountant.
+
+This is a portfolio and learning project in early development. Use fake receipts
+only.
+
+## Run it locally
+
+You need [uv](https://docs.astral.sh/uv/) and `make`. uv installs the right Python
+version if you don't have it.
+
+```sh
+make install   # install packages
+make dev       # start the API on http://localhost:8000
+make test-api  # run the API tests
+make check     # lint, check formatting and check types
+```
+
+Specs are in [docs/specs](docs/specs).

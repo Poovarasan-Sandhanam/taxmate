@@ -1,0 +1,26 @@
+# Secrets: every .env file except the blank example
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Node, Next.js and Playwright
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# Vercel and Supabase local state
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+.DS_Store
