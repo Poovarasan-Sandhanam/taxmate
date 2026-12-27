@@ -20,4 +20,9 @@ make test-web  # run the web tests
 make check     # lint and check types
 ```
 
-Specs are in [docs/specs](docs/specs).
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Feature specs](docs/specs)
+- [Rules for AI coding tools](AGENTS.md)
+- [What blocks a merge](REVIEW.md)
