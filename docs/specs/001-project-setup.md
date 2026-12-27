@@ -4,7 +4,7 @@ Status: approved
 
 ## Goal
 
-A fresh clone can be started, tested and checked with the commands in `CLAUDE.md`,
+A fresh clone can be started, tested and checked with the commands in `AGENTS.md`,
 and CI runs the same checks on every pull request.
 
 ## In scope
@@ -15,7 +15,7 @@ and CI runs the same checks on every pull request.
 - `supabase/`: the config file that the Supabase CLI generates, with no migrations
 - One Playwright test that covers `web/` and `api/` together
 - A GitHub Actions workflow
-- The Commands section of `CLAUDE.md`, filled in with commands that have been run
+- The Commands section of `AGENTS.md`, filled in with commands that have been run
 
 ## Out of scope
 
@@ -122,7 +122,7 @@ The pull request will say which files are generated.
 - [ ] The API, web and E2E tests and `make check` pass locally and in CI
 - [ ] A pull request with a deliberately failing test cannot be merged
 - [ ] No secrets are in git
-- [ ] Every command in `CLAUDE.md` has been run and works, except migrations, which
+- [ ] Every command in `AGENTS.md` has been run and works, except migrations, which
       have nothing to run yet
 
 ## Owner's answers
