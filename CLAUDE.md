@@ -156,12 +156,12 @@ The owner decides this and records it in `docs/decisions/`. Do not pick for them
 Fill these in during project setup and keep them correct. Do not guess a command
 that is not listed here. Blank ones are not set up yet.
 
-- Install packages: `make install` (only `api/` so far)
-- Start everything: `make dev` (only `api/` so far, on port 8000)
+- Install packages: `make install`
+- Start everything: `make dev` (`api/` on port 8000, `web/` on port 3000)
 - API tests: `make test-api`
-- Web tests:
+- Web tests: `make test-web`
 - E2E tests:
-- Lint and type check: `make check` (only `api/` so far)
+- Lint and type check: `make check`
 - Run migrations:
 
 ## Stage 1 is done when

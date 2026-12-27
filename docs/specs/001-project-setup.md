@@ -81,7 +81,7 @@ login spec, when something first uses them.
 | Uvicorn | Runs the FastAPI app | FastAPI cannot serve requests without an ASGI server |
 | uv | Installs Python packages and locks versions | pip and venv, with locking done by hand |
 | pytest | API tests (already in the stack) | n/a |
-| HTTPX | Needed by FastAPI's test client | Tests would have to start a real server |
+| HTTPX2 | Needed by FastAPI's test client | Tests would have to start a real server |
 | Ruff | Python linting and formatting | Two or more separate tools, or none |
 | mypy | Python type checking | Type hints would never be checked |
 | Next.js, React, TypeScript, Tailwind CSS | Web app (already in the stack) | n/a |
