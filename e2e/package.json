@@ -1,0 +1,16 @@
+{
+  "name": "taxmate-e2e",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "typescript": "6.0.3"
+  }
+}

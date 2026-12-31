@@ -124,15 +124,17 @@ Work on a branch. Do not commit, push, merge or deploy unless asked.
 ## Commands
 
 Fill these in during project setup and keep them correct. Do not guess a command
-that is not listed here. Blank ones are not set up yet.
+that is not listed here.
 
 - Install packages: `make install`
-- Start everything: `make dev` (`api/` on port 8000, `web/` on port 3000)
+- Start everything: `make dev` (Supabase, `api/` on port 8000, `web/` on port 3000).
+  Needs Docker running.
+- Stop Supabase: `make stop` (Ctrl-C only stops `api/` and `web/`)
 - API tests: `make test-api`
 - Web tests: `make test-web`
-- E2E tests:
+- E2E tests: `make test-e2e`
 - Lint and type check: `make check`
-- Run migrations:
+- Run migrations: `supabase migration up` (none exist yet)
 
 ## Stage 1 is done when
 
