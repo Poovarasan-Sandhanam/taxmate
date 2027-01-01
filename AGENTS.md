@@ -130,11 +130,12 @@ that is not listed here.
 - Start everything: `make dev` (Supabase, `api/` on port 8000, `web/` on port 3000).
   Needs Docker running.
 - Stop Supabase: `make stop` (Ctrl-C only stops `api/` and `web/`)
-- API tests: `make test-api`
+- API tests: `make test-api`. Needs Docker running.
 - Web tests: `make test-web`
 - E2E tests: `make test-e2e`
 - Lint and type check: `make check`
-- Run migrations: `supabase migration up` (none exist yet)
+- Run migrations: `make db`, which also starts Supabase. `make dev` and
+  `make test-api` do this for you.
 
 ## Stage 1 is done when
 
@@ -142,4 +143,4 @@ that is not listed here.
 - [ ] A blurry photo gives a clear error, not made-up numbers
 - [ ] One user cannot open another user's receipt
 - [ ] Confirming twice creates one expense
-- [ ] CI blocks a merge when tests fail
+- [x] CI blocks a merge when tests fail

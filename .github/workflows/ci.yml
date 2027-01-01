@@ -28,7 +28,14 @@ jobs:
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
       - run: uv run --locked mypy
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: "2.121.0"
+      # Starts only Postgres, which is all these tests need, and applies the migrations.
+      - run: supabase db start
       - run: uv run --locked pytest
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
 
   web:
     runs-on: ubuntu-latest

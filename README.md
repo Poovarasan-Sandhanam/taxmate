@@ -17,7 +17,7 @@ version if you don't have it.
 make install   # install packages
 make dev       # start Supabase, the API on port 8000 and the site on http://localhost:3000
 make stop      # stop Supabase, which Ctrl-C leaves running
-make test-api  # run the API tests
+make test-api  # run the API tests (needs Docker)
 make test-web  # run the web tests
 make test-e2e  # run the browser test against the API and the site
 make check     # lint and check types
