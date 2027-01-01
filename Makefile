@@ -1,8 +1,12 @@
-.PHONY: install dev dev-api dev-web stop test-api test-web test-e2e check check-api \
+.PHONY: install db dev dev-api dev-web stop test-api test-web test-e2e check check-api \
 	check-web check-e2e
 
 API_URL ?= http://localhost:8000
 export API_URL
+
+# The local Supabase database. This is its public default password, not a secret.
+DATABASE_URL ?= postgresql://postgres:postgres@127.0.0.1:54322/postgres
+export DATABASE_URL
 
 install:
 	cd api && uv sync --locked
@@ -10,10 +14,14 @@ install:
 	cd e2e && npm ci
 	cd e2e && npx playwright install --only-shell chromium
 
-# Needs Docker. -j2 runs both servers at once. Ctrl-C stops both, but Supabase keeps
-# running in Docker until `make stop`.
-dev:
+# Needs Docker. Starts Supabase if it isn't running, then applies new migrations.
+db:
 	supabase start
+	supabase migration up
+
+# -j2 runs both servers at once. Ctrl-C stops both, but Supabase keeps running in
+# Docker until `make stop`.
+dev: db
 	$(MAKE) -j2 dev-api dev-web
 
 dev-api:
@@ -25,7 +33,8 @@ dev-web:
 stop:
 	supabase stop
 
-test-api:
+# Uses the real local database. Each test undoes its own changes.
+test-api: db
 	cd api && uv run --locked pytest
 
 test-web:

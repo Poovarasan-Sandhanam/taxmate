@@ -3,7 +3,7 @@
 How TaxMate fits together. The rules for changing it are in [AGENTS.md](../AGENTS.md).
 
 This describes the Stage 1 design. So far only `GET /health` and a page that shows
-the API status are built. The rest is agreed but not built yet.
+the API status are built, plus the `users` table. The rest is agreed but not built yet.
 
 ## How the parts connect
 
@@ -30,6 +30,9 @@ Browser ──> web/ (Next.js on Vercel) ──> api/ (FastAPI on Railway) ─�
 `expenses.extraction_id` is the extraction the user was looking at when they
 confirmed. The client sends it. It must belong to the same receipt. It is null when
 the user typed the receipt in by hand after extraction failed.
+
+A database trigger adds the `users` row when Supabase Auth creates an account, and
+deleting the account deletes the row.
 
 The database enforces "same receipt" with a composite foreign key from `expenses`
 (receipt_id, extraction_id) to `extractions` (receipt_id, id). `extractions` needs a
@@ -62,5 +65,9 @@ How `extract` handles a slow or failed AI call is still undecided. See
 - Row level security is enabled on every table with no public policies, so data is
   only reachable through `api/`. This does not catch a missing user filter inside
   `api/`, so the wrong-user tests must.
+- Each migration that adds a table also removes the rights that Supabase gives the
+  public `anon` and `authenticated` roles by default. A test checks that every table has
+  row level security and no policies.
+- `api/` connects to Postgres as the `postgres` role, which bypasses row level security.
 - Receipt files live in a private Supabase bucket. `api/` checks ownership, then
   returns a signed URL that expires in 60 seconds.
