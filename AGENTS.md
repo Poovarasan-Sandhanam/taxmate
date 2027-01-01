@@ -142,4 +142,4 @@ that is not listed here.
 - [ ] A blurry photo gives a clear error, not made-up numbers
 - [ ] One user cannot open another user's receipt
 - [ ] Confirming twice creates one expense
-- [ ] CI blocks a merge when tests fail
+- [x] CI blocks a merge when tests fail
